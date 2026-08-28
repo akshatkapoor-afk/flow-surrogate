@@ -1,0 +1,27 @@
+# flow-surrogate — pinned dependencies (Python 3.11)
+#
+# Versions below are the exact ones this repo was developed and tested against.
+#
+# NOTE ON COLAB: do not `pip install -r requirements.txt` wholesale in Colab.
+# Colab ships its own CUDA-matched torch build; reinstalling it is a ~2 GB
+# download and can break the runtime. In Colab install only `neuraloperator`
+# and use the preinstalled torch. notebooks/results.ipynb does this for you.
+
+# --- data generation (solver) ---
+numpy==2.4.6
+scipy==1.17.1          # sparse LU factorisation for the pressure Poisson solve
+
+# --- models / training ---
+torch==2.13.0
+neuraloperator==2.0.0  # NB: pip name is `neuraloperator`, import name is `neuralop`
+
+# --- figures, notebook, progress bars ---
+matplotlib==3.11.1
+tqdm==4.70.0
+jupyter==1.1.1
+
+# --- NOT a dependency, recorded deliberately ---
+# phiflow==3.4.0 was evaluated as the Phase 1 solver and rejected on speed:
+# 0.400 s/step vs 0.0007 s/step for the NumPy solver in scripts/solver.py,
+# i.e. ~200 CPU-hours vs ~20 CPU-minutes to generate this dataset.
+# See README section "Why the solver is 150 lines of NumPy".

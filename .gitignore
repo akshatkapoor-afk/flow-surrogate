@@ -1,0 +1,17 @@
+# datasets are regenerated, never committed — see data/README.md
+data/*.npz
+data/*.h5
+
+# model checkpoints
+checkpoints/
+*.pt
+*.pth
+
+# python
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# os
+.DS_Store
