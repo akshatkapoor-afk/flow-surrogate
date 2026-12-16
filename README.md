@@ -1,5 +1,8 @@
 # flow-surrogate
 
+Neural-network surrogate for a 2D fluid-dynamics simulator, using a Fourier Neural Operator in PyTorch to reproduce Navier–Stokes flow simulations far faster than the original simulator.
+
+
 A neural operator surrogate for 2D incompressible flow past a cylinder, benchmarked against
 the solver that generated its training data, and tested on Reynolds numbers it was never
 trained on.
